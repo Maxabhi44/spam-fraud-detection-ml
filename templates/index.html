@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spam & Fraud Detection</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        color: #444;
+      }
+      input,
+      select,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+      button {
+        background: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background: #45a049;
+      }
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+        height: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Spam & Fraud Detection System</h1>
+
+    <div class="container">
+      <h2>Spam Detection</h2>
+      <form action="/predict_spam" method="POST">
+        <label>Enter Text Message:</label>
+        <textarea
+          name="message"
+          placeholder="Enter SMS message here..."
+          required
+        ></textarea>
+        <button type="submit">Detect Spam</button>
+      </form>
+    </div>
+
+    <div class="container">
+      <h2>Fraud Detection</h2>
+      <form action="/predict_fraud" method="POST">
+        <label>Transaction Amount:</label>
+        <input
+          type="number"
+          name="amount"
+          placeholder="Enter amount"
+          step="0.01"
+          required
+        />
+
+        <label>Transaction Type:</label>
+        <select name="transaction_type">
+          <option value="0">Online</option>
+          <option value="1">In-Store</option>
+          <option value="2">ATM</option>
+        </select>
+
+        <label>Time of Day:</label>
+        <select name="time_of_day">
+          <option value="0">Morning</option>
+          <option value="1">Afternoon</option>
+          <option value="2">Evening</option>
+          <option value="3">Night</option>
+        </select>
+
+        <label>Transaction Location:</label>
+        <select name="location">
+          <option value="0">Domestic</option>
+          <option value="1">International</option>
+        </select>
+
+        <label>Recent Transaction Frequency:</label>
+        <input
+          type="number"
+          name="frequency"
+          placeholder="Transactions in last 24hrs"
+          required
+        />
+
+        <button type="submit">Detect Fraud</button>
+      </form>
+    </div>
+  </body>
+</html>
